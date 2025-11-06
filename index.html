@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wire Emporium - Premium Wire Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* SPA Section Styles */
+        .spa-container {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .spa-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .spa-nav button {
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .spa-nav button:hover {
+            background: #764ba2;
+        }
+
+        .spa-nav button.active {
+            background: #764ba2;
+        }
+
+        .spa-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .spa-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Shop Styles */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: #667eea;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 1rem 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.75rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #764ba2;
+        }
+
+        .cart-summary {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+
+        .cart-item-count {
+            background: #764ba2;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚡ Wire Emporium</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showPage('home')">Home</a></li>
+                <li><a href="#about" onclick="showPage('about')">About</a></li>
+                <li><a href="#products" onclick="showPage('products')">Products</a></li>
+                <li><a href="#shop" onclick="showPage('shop')">Shop</a></li>
+                <li><a href="#contact" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page-content active">
+        <section class="hero">
+            <h1>Premium Wire Solutions</h1>
+            <p>Quality wires in every length, color, and specification</p>
+            <button class="cta-button" onclick="showPage('shop')">Browse Our Collection</button>
+        </section>
+
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Why Choose Wire Emporium?</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🎨 Vibrant Colors</h3>
+                    <p>From classic copper to brilliant reds, blues, greens, and beyond. Every color you need for your project.</p>
+                    <button class="cta-button" style="margin-top: 1rem;" onclick="showPage('products')">See Colors</button>
+                </div>
+                <div class="feature-card">
+                    <h3>📏 Custom Lengths</h3>
+                    <p>Need 5cm or 500m? We've got you covered. Precision cutting for any specification.</p>
+                    <button class="cta-button" style="margin-top: 1rem;" onclick="showPage('shop')">Order Now</button>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Premium Quality</h3>
+                    <p>Top-grade copper and materials ensuring conductivity, durability, and reliability.</p>
+                    <button class="cta-button" style="margin-top: 1rem;" onclick="showPage('about')">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page-content">
+        <div class="container">
+            <h1>About Wire Emporium</h1>
+            <p style="font-size: 1.2rem; margin: 2rem 0;">Founded in 2020, Wire Emporium has become the trusted source for quality wire products across industries.</p>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Our Mission</h3>
+                    <p>To provide the highest quality wire products with unmatched customer service and technical expertise.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Our Values</h3>
+                    <p>Quality first, customer satisfaction always, and continuous innovation in wire technology.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Our Promise</h3>
+                    <p>Every wire meets our rigorous quality standards. If you're not satisfied, we'll make it right.</p>
+                </div>
+            </div>
+
+            <button class="cta-button" style="margin-top: 2rem;" onclick="showPage('contact')">Get In Touch</button>
+        </div>
+    </div>
+
+    <!-- PRODUCTS PAGE (SPA SECTION) -->
+    <div id="products" class="page-content">
+        <div class="container">
+            <h1>Our Product Range</h1>
+            <p style="font-size: 1.2rem; margin: 2rem 0;">Explore our comprehensive wire catalog</p>
+
+            <div class="spa-container">
+                <div class="spa-nav">
+                    <button class="active" onclick="showSpaContent('copper')">Copper Wire</button>
+                    <button onclick="showSpaContent('colored')">Colored Wire</button>
+                    <button onclick="showSpaContent('specialty')">Specialty Wire</button>
+                    <button onclick="showSpaContent('bulk')">Bulk Orders</button>
+                </div>
+
+                <div id="copper" class="spa-content active">
+                    <h2>Premium Copper Wire</h2>
+                    <p>Our flagship product line featuring 99.9% pure copper wire in various gauges.</p>
+                    <div class="features" style="margin-top: 2rem;">
+                        <div class="feature-card">
+                            <h3>Bare Copper</h3>
+                            <p>18-30 AWG available</p>
+                            <p>Lengths: 1m - 1000m</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Insulated Copper</h3>
+                            <p>PVC and silicone options</p>
+                            <p>Temperature rated</p>
+                        </div>
+                    </div>
+                    <button class="cta-button" onclick="showPage('shop')">Shop Copper Wire</button>
+                </div>
+
+                <div id="colored" class="spa-content">
+                    <h2>Colored Wire Collection</h2>
+                    <p>Vibrant, durable colors for identification, decoration, and design projects.</p>
+                    <div class="features" style="margin-top: 2rem;">
+                        <div class="feature-card" style="border-left: 5px solid red;">
+                            <h3>Red Wire</h3>
+                            <p>Perfect for power applications</p>
+                        </div>
+                        <div class="feature-card" style="border-left: 5px solid blue;">
+                            <h3>Blue Wire</h3>
+                            <p>Ideal for neutral connections</p>
+                        </div>
+                        <div class="feature-card" style="border-left: 5px solid green;">
+                            <h3>Green Wire</h3>
+                            <p>Ground wire standard</p>
+                        </div>
+                        <div class="feature-card" style="border-left: 5px solid yellow;">
+                            <h3>Yellow Wire</h3>
+                            <p>High visibility applications</p>
+                        </div>
+                    </div>
+                    <button class="cta-button" onclick="showPage('shop')">Browse Colors</button>
+                </div>
+
+                <div id="specialty" class="spa-content">
+                    <h2>Specialty Wire Products</h2>
+                    <p>Engineered solutions for specific applications and industries.</p>
+                    <ul style="margin: 2rem 0; line-height: 2;">
+                        <li>High-temperature resistant wire (up to 200°C)</li>
+                        <li>Marine-grade corrosion resistant wire</li>
+                        <li>Flexible ultra-thin wire for robotics</li>
+                        <li>Heavy-duty industrial wire (0-8 AWG)</li>
+                        <li>Shielded wire for sensitive electronics</li>
+                    </ul>
+                    <button class="cta-button" onclick="showPage('contact')">Request Quote</button>
+                </div>
+
+                <div id="bulk" class="spa-content">
+                    <h2>Bulk Order Solutions</h2>
+                    <p>Volume discounts and custom manufacturing for large projects.</p>
+                    <div class="features" style="margin-top: 2rem;">
+                        <div class="feature-card">
+                            <h3>Volume Pricing</h3>
+                            <p>Save up to 30% on orders over 1000m</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Custom Spools</h3>
+                            <p>Your specifications, our quality</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Fast Delivery</h3>
+                            <p>Dedicated logistics for bulk orders</p>
+                        </div>
+                    </div>
+                    <button class="cta-button" onclick="showPage('contact')">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOP PAGE (E-COMMERCE) -->
+    <div id="shop" class="page-content">
+        <div class="container">
+            <h1>Shop Wire Products</h1>
+            <p style="font-size: 1.2rem; margin: 2rem 0;">Add items to your cart and proceed to checkout</p>
+
+            <div id="cartSummary" class="cart-summary" style="display: none;">
+                <h3>Cart <span class="cart-item-count" id="cartCount">0</span></h3>
+                <p>Total: $<span id="cartTotal">0.00</span></p>
+                <button class="cta-button" style="margin-top: 1rem;" onclick="checkout()">Checkout</button>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">🔴</div>
+                    <div class="product-info">
+                        <h3>Red Copper Wire</h3>
+                        <p>18 AWG, 10m length</p>
+                        <p class="price">$12.99</p>
+                        <button class="add-to-cart" onclick="addToCart('Red Copper Wire', 12.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🔵</div>
+                    <div class="product-info">
+                        <h3>Blue Copper Wire</h3>
+                        <p>18 AWG, 10m length</p>
+                        <p class="price">$12.99</p>
+                        <button class="add-to-cart" onclick="addToCart('Blue Copper Wire', 12.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🟢</div>
+                    <div class="product-info">
+                        <h3>Green Ground Wire</h3>
+                        <p>20 AWG, 15m length</p>
+                        <p class="price">$15.49</p>
+                        <button class="add-to-cart" onclick="addToCart('Green Ground Wire', 15.49)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🟡</div>
+                    <div class="product-info">
+                        <h3>Yellow Wire</h3>
+                        <p>22 AWG, 20m length</p>
+                        <p class="price">$18.99</p>
+                        <button class="add-to-cart" onclick="addToCart('Yellow Wire', 18.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">⚫</div>
+                    <div class="product-info">
+                        <h3>Black Power Wire</h3>
+                        <p>16 AWG, 25m length</p>
+                        <p class="price">$24.99</p>
+                        <button class="add-to-cart" onclick="addToCart('Black Power Wire', 24.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">⚪</div>
+                    <div class="product-info">
+                        <h3>White Neutral Wire</h3>
+                        <p>16 AWG, 25m length</p>
+                        <p class="price">$24.99</p>
+                        <button class="add-to-cart" onclick="addToCart('White Neutral Wire', 24.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🟠</div>
+                    <div class="product-info">
+                        <h3>Orange Wire</h3>
+                        <p>24 AWG, 50m spool</p>
+                        <p class="price">$32.99</p>
+                        <button class="add-to-cart" onclick="addToCart('Orange Wire 50m', 32.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🟣</div>
+                    <div class="product-info">
+                        <h3>Purple Wire</h3>
+                        <p>26 AWG, 100m spool</p>
+                        <p class="price">$45.99</p>
+                        <button class="add-to-cart" onclick="addToCart('Purple Wire 100m', 45.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page-content">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p style="font-size: 1.2rem; margin: 2rem 0;">Get in touch with our wire experts</p>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>📧 Email</h3>
+                    <p>info@wireemporium.com</p>
+                    <p>sales@wireemporium.com</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📞 Phone</h3>
+                    <p>1-800-WIRE-PRO</p>
+                    <p>Mon-Fri: 9AM - 6PM EST</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📍 Location</h3>
+                    <p>123 Wire Street</p>
+                    <p>Copper City, CC 12345</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h2>Send Us a Message</h2>
+                <form style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+                    <input type="text" placeholder="Your Name" style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <input type="email" placeholder="Your Email" style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;">
+                    <textarea placeholder="Your Message" rows="5" style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                    <button type="submit" class="cta-button">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Wire Emporium. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Premium wire solutions for every application</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let cartTotal = 0;
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showSpaContent(contentId) {
+            const contents = document.querySelectorAll('.spa-content');
+            const buttons = document.querySelectorAll('.spa-nav button');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(contentId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            cartTotal += price;
+            updateCartDisplay();
+            
+            // Visual feedback
+            event.target.textContent = 'Added! ✓';
+            event.target.style.background = '#28a745';
+            setTimeout(() => {
+                event.target.textContent = 'Add to Cart';
+                event.target.style.background = '#667eea';
+            }, 1000);
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cartSummary').style.display = 'block';
+            document.getElementById('cartCount').textContent = cart.length;
+            document.getElementById('cartTotal').textContent = cartTotal.toFixed(2);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            let message = 'Order Summary:\n\n';
+            cart.forEach(item => {
+                message += `${item.name}: $${item.price.toFixed(2)}\n`;
+            });
+            message += `\nTotal: $${cartTotal.toFixed(2)}`;
+            
+            alert(message + '\n\nThank you for your order! (This is a demo)');
+            
+            // Reset cart
+            cart = [];
+            cartTotal = 0;
+            updateCartDisplay();
+            document.getElementById('cartSummary').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
